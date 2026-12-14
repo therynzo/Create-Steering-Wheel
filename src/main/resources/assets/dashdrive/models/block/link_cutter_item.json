@@ -2,8 +2,8 @@
  "parent": "minecraft:block/block",
  "textures": {
   "red_on": "dashdrive:block/red_on",
-  "brass": "create:block/brass_block",
   "steel": "dashdrive:block/steel",
+  "brass": "create:block/brass_block",
   "particle": "create:block/brass_casing"
  },
  "elements": [

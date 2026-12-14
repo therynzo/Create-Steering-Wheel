@@ -37,7 +37,10 @@ public class DashboardRenderer implements BlockEntityRenderer<DashboardBlockEnti
     @Override
     public void render(DashboardBlockEntity dashboard, float partialTick, PoseStack pose, MultiBufferSource buffers,
                        int light, int overlay) {
-        LinkOverlay.render(dashboard, pose, buffers, context.getFont());
+        // Guide scenes draw dashboards too: no outlines or readouts there.
+        boolean real = dashboard.getLevel() == Minecraft.getInstance().level;
+        if (real)
+            LinkOverlay.render(dashboard, pose, buffers, context.getFont());
         BlockState state = dashboard.getBlockState();
         float facing = 180 - state.getValue(DashboardBlock.FACING).toYRot();
         TopPart top = state.getValue(DashboardBlock.TOP);
@@ -77,13 +80,14 @@ public class DashboardRenderer implements BlockEntityRenderer<DashboardBlockEnti
                     on ? LightTexture.FULL_BRIGHT : light, overlay);
             pose.popPose();
         }
-        PlaceHighlight.part(dashboard.getBlockPos(), state, pose, buffers);
+        if (real)
+            PlaceHighlight.part(dashboard.getBlockPos(), state, pose, buffers);
         pose.popPose();
 
         Minecraft mc = Minecraft.getInstance();
         boolean hovered = mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK
                 && hit.getBlockPos().equals(dashboard.getBlockPos());
-        if (hovered || DriveController.isDriving(dashboard.getBlockPos()))
+        if (real && (hovered || DriveController.isDriving(dashboard.getBlockPos())))
             renderHologram(dashboard, pose, buffers);
     }
 

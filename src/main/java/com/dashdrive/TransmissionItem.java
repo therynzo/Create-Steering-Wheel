@@ -12,13 +12,11 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 
-import java.util.List;
 
 /** Click a Throttle Box while holding the Gear Box to link them, then place it. */
 public class TransmissionItem extends BlockItem {
@@ -66,10 +64,5 @@ public class TransmissionItem extends BlockItem {
     @Override
     public boolean isFoil(ItemStack stack) {
         return boundShifter(stack) != null;
-    }
-
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable("tooltip.dashdrive.gear_box"));
     }
 }

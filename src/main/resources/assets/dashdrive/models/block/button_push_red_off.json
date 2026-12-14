@@ -2,8 +2,8 @@
  "parent": "minecraft:block/block",
  "textures": {
   "rubber": "dashdrive:block/rubber",
-  "red_off": "dashdrive:block/red_off",
   "chrome": "dashdrive:block/chrome",
+  "red_off": "dashdrive:block/red_off",
   "particle": "create:block/brass_casing"
  },
  "elements": [

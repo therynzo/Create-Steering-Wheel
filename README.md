@@ -38,6 +38,10 @@ One board holds a wheel, OR a throttle, OR buttons on top.
 Hold a part and look at a dashboard: a blue box shows where it will go (red = that spot is taken).
 Holding a Dashboard, Throttle Box or Gear Box shows a blue box where the block will be placed.
 
+## In-game guides
+Every item works like a Create item: hover over it and **hold W to Ponder** for an animated 3D guide,
+or **hold Shift** for a short summary.
+
 ## Controls
 | Action | How |
 |---|---|

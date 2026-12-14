@@ -3,6 +3,7 @@ package com.dashdrive.client;
 import com.dashdrive.Gear;
 import com.dashdrive.TransmissionBlock;
 import com.dashdrive.TransmissionBlockEntity;
+import net.createmod.catnip.animation.AnimationTickHolder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
@@ -37,7 +38,8 @@ public class TransmissionRenderer implements BlockEntityRenderer<TransmissionBlo
         // The model runs along z. "Low" is its z = 0 end after turning it to the block's axis.
         Direction low = axis == Direction.Axis.X ? Direction.EAST
                 : axis == Direction.Axis.Y ? Direction.DOWN : Direction.NORTH;
-        float time = box.getLevel().getGameTime() + partialTick;
+        // Create's clock also runs inside guide scenes.
+        float time = AnimationTickHolder.getRenderTime(box.getLevel());
         float speed = box.getSpeed();
         boolean lowIsInput = box.hasSource() && box.getSourceFacing() == low;
         float sign = axis == Direction.Axis.X ? -1 : 1;

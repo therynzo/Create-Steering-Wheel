@@ -30,7 +30,8 @@ public class GearboxRenderer implements BlockEntityRenderer<GearboxBlockEntity> 
     @Override
     public void render(GearboxBlockEntity box, float partialTick, PoseStack pose, MultiBufferSource buffers,
                        int light, int overlay) {
-        LinkOverlay.render(box, pose, buffers, context.getFont());
+        if (box.getLevel() == net.minecraft.client.Minecraft.getInstance().level)
+            LinkOverlay.render(box, pose, buffers, context.getFont());
         BlockState state = box.getBlockState();
         pose.pushPose();
         pose.translate(0.5, 0.5, 0.5);

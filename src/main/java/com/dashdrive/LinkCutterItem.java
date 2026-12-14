@@ -9,11 +9,9 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
-import java.util.List;
 
 /** Cuts one link (click the Redstone Link) or all remote links of a board (click the board). */
 public class LinkCutterItem extends Item {
@@ -46,10 +44,5 @@ public class LinkCutterItem extends Item {
         level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 0.7f, 1.3f);
         player.displayClientMessage(Component.translatable("message.dashdrive.cut", count), true);
         return InteractionResult.CONSUME;
-    }
-
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable("tooltip.dashdrive.link_cutter"));
     }
 }

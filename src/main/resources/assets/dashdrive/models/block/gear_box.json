@@ -2,8 +2,8 @@
  "parent": "minecraft:block/block",
  "textures": {
   "iron": "create:block/industrial_iron_block",
-  "brassblock": "create:block/brass_block",
   "andesite": "create:block/andesite_casing",
+  "brassblock": "create:block/brass_block",
   "particle": "create:block/brass_casing"
  },
  "elements": [

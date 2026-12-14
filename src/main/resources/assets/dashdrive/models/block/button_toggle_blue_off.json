@@ -3,8 +3,8 @@
  "textures": {
   "blue_off": "dashdrive:block/blue_off",
   "gunmetal": "create:block/industrial_iron_block",
-  "brass": "create:block/brass_block",
   "chrome": "dashdrive:block/chrome",
+  "brass": "create:block/brass_block",
   "particle": "create:block/brass_casing"
  },
  "elements": [

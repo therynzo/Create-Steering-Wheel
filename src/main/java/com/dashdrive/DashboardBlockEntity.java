@@ -2,6 +2,7 @@ package com.dashdrive;
 
 import com.dashdrive.net.Network;
 import dev.ryanhcode.sable.companion.SableCompanion;
+import net.createmod.ponder.api.level.PonderLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -276,7 +277,9 @@ public class DashboardBlockEntity extends LinkedBlockEntity {
     // ---------------------------------------------------------------- client
 
     public void clientTick() {
-        Vec3 now = SableCompanion.INSTANCE.projectOutOfSubLevel(level, Vec3.atCenterOf(worldPosition));
+        // In a guide scene there is no vehicle to measure, only the animation to run.
+        Vec3 now = level instanceof PonderLevel ? Vec3.atCenterOf(worldPosition)
+                : SableCompanion.INSTANCE.projectOutOfSubLevel(level, Vec3.atCenterOf(worldPosition));
         if (lastWorldPos != null) {
             double current = now.distanceTo(lastWorldPos) * 20;
             speed = current > 500 ? 0 : speed * 0.7 + current * 0.3; // ignore teleports

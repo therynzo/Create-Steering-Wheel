@@ -2,9 +2,9 @@
  "parent": "minecraft:block/block",
  "textures": {
   "gunmetal": "create:block/industrial_iron_block",
-  "brass": "create:block/brass_block",
   "chrome": "dashdrive:block/chrome",
   "yellow_off": "dashdrive:block/yellow_off",
+  "brass": "create:block/brass_block",
   "particle": "create:block/brass_casing"
  },
  "elements": [
