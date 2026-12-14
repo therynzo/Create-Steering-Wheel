@@ -1,3 +1,6 @@
 {
- "parent": "dashdrive:block/steering_wheel"
+ "parent": "minecraft:item/handheld",
+ "textures": {
+  "layer0": "dashdrive:item/steering_wheel"
+ }
 }

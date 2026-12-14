@@ -11,7 +11,7 @@ public class GearboxBlockEntity extends LinkedBlockEntity {
     private Gear gear = Gear.NEUTRAL;
 
     // client only: the lever eases towards its gate position
-    private float column, row, lastColumn, lastRow;
+    private float column = Gear.NEUTRAL.column, row = Gear.NEUTRAL.row, lastColumn = column, lastRow = row;
 
     public GearboxBlockEntity(BlockPos pos, BlockState state) {
         super(DashDrive.GEARBOX_BE.get(), pos, state);

@@ -1,11 +1,11 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "brassblock": "create:block/brass_block",
-  "gate": "dashdrive:block/gate",
-  "iron": "create:block/industrial_iron_block",
-  "andesite": "create:block/andesite_casing",
   "casing": "create:block/brass_casing",
+  "iron": "create:block/industrial_iron_block",
+  "gate": "dashdrive:block/gate",
+  "brassblock": "create:block/brass_block",
+  "andesite": "create:block/andesite_casing",
   "particle": "create:block/andesite_casing"
  },
  "elements": [

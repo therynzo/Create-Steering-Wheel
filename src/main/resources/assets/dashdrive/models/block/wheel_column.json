@@ -1,9 +1,9 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "brass": "dashdrive:block/brass",
   "steel": "dashdrive:block/steel",
   "gunmetal": "dashdrive:block/gunmetal",
+  "brass": "dashdrive:block/brass",
   "particle": "create:block/brass_casing"
  },
  "elements": [

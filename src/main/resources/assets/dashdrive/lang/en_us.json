@@ -4,7 +4,7 @@
  "item.dashdrive.pedals": "Pedals",
  "item.dashdrive.throttle": "Throttle Lever",
  "item.dashdrive.button": "Square Button",
- "itemGroup.dashdrive": "Create Steering Wheel",
+ "itemGroup.dashdrive": "Create: Steering Wheel",
  "menu.dashdrive.links": "Link Settings",
  "menu.dashdrive.clear": "Clear all links",
  "menu.dashdrive.done": "Done",
@@ -54,5 +54,6 @@
  "message.dashdrive.too_far": "Not linked: the Throttle Box must be within 32 blocks",
  "hologram.dashdrive.gear_box": "Gear %s  -  %s RPM",
  "hologram.dashdrive.unlinked": "Not linked",
- "screen.dashdrive.gear_hint": "Hold the knob and move the mouse"
+ "screen.dashdrive.gear_hint": "Hold the knob and slide",
+ "screen.dashdrive.watermark": "Official Made By CocoStudio"
 }

@@ -1,4 +1,10 @@
-# Create: Dashboard Drive 1.7
+# Create: Steering Wheel 1.0
+
+![logo](src/main/resources/logo.png)
+
+**Official Made By CocoStudio.** An add-on for Create; not affiliated with the Create team.
+
+Upgrading from the old `dashdrive` test jar: delete the old jar first.
 
 Minecraft 1.21.1, NeoForge 21.1.x, Create 6.0.10+. Made to work with Create Aeronautics / Sable vehicles.
 
@@ -9,7 +15,7 @@ This source has not been compiled or tested in game yet. Pick one way:
 `gradlew.bat build` (Windows) or `sh gradlew build` (Linux/Mac). The first run downloads a lot and takes a while.
 
 **On GitHub:** upload the whole folder, including the hidden `.github` folder, to a new repository.
-Open the Actions tab, wait for "Build mod", download `dashdrive-jar`.
+Open the Actions tab, wait for "Build mod", download `create-steering-wheel-jar`.
 
 The jar is in `build/libs/`. Put it in `mods/` on both client and server.
 If the build fails, send the error text back and it can be fixed.
@@ -48,8 +54,8 @@ All items are in the "Create Steering Wheel" creative tab. It works on its own, 
 
 | Action | How |
 |---|---|
-| Change gear with the mouse | right-click the box, then hold the knob and drag it along the H gate |
-| Change gear (other ways) | click a gear, press 1-6 / R / N, or use arrows or WASD |
+| Change gear with the mouse | right-click the box, then hold the knob and slide it along the gate (N is above R) |
+| Change gear with keys | press 1-6 / R / N, or use arrows or WASD |
 | Set links | Shift + right-click with an empty main hand |
 
 | Gear | N | 1 | 2 | 3 | 4 | 5 | 6 | R |
@@ -58,8 +64,8 @@ All items are in the "Create Steering Wheel" creative tab. It works on its own, 
 
 Link rows: **Speed** (the signal in the table above) and **Reverse** (15 while in R; put it on a Gearshift).
 Gear changes play their own sounds.
-You can also click the knob once, move the mouse, and click again to drop it. Halfway into a gear is
-enough; let go anywhere else and it returns to neutral.
+Halfway into a gear is enough; let go anywhere else and it returns to neutral. On a phone, long-press
+the knob, then slide.
 While the gear screen is open the dashboard reads no keys, so the Brake row turns on for that moment.
 
 ## Gear Box (powered, gear shifter controlled)

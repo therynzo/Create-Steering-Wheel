@@ -6,7 +6,6 @@ import com.dashdrive.TransmissionBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -15,13 +14,10 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
-/** Spinning gears and shafts, the sliding selector, the gear lamps, and a readout when looked at. */
+/** Spinning gears and shafts, the sliding selector and the gear lamps. */
 public class TransmissionRenderer implements BlockEntityRenderer<TransmissionBlockEntity> {
     /** Lamp order along the box. */
     private static final Gear[] LAMPS = {Gear.REVERSE, Gear.NEUTRAL, Gear.FIRST, Gear.SECOND,
@@ -59,7 +55,7 @@ public class TransmissionRenderer implements BlockEntityRenderer<TransmissionBlo
         spin(DashDriveClient.GEAR_HIGH, state, pose, buffers, light, overlay, time, lowIsInput ? output : input);
 
         pose.pushPose();
-        pose.translate(0, 0, box.getGear().column * 1.2 / 16);
+        pose.translate(0, 0, (box.getGear() == Gear.NEUTRAL ? 0 : box.getGear().column) * 1.2 / 16);
         draw(DashDriveClient.SELECTOR, state, pose, buffers, light, overlay);
         pose.popPose();
 
@@ -72,10 +68,6 @@ public class TransmissionRenderer implements BlockEntityRenderer<TransmissionBlo
             pose.popPose();
         }
         pose.popPose();
-
-        if (Minecraft.getInstance().hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK
-                && hit.getBlockPos().equals(box.getBlockPos()))
-            readout(box, pose, buffers);
     }
 
     private void spin(ModelResourceLocation model, BlockState state, PoseStack pose, MultiBufferSource buffers,
@@ -94,20 +86,5 @@ public class TransmissionRenderer implements BlockEntityRenderer<TransmissionBlo
         context.getBlockRenderDispatcher().getModelRenderer().renderModel(pose.last(),
                 buffers.getBuffer(RenderType.cutout()), state, model, 1, 1, 1, light, overlay,
                 ModelData.EMPTY, RenderType.cutout());
-    }
-
-    private void readout(TransmissionBlockEntity box, PoseStack pose, MultiBufferSource buffers) {
-        Component text = box.isLinked()
-                ? Component.translatable("hologram.dashdrive.gear_box", box.getGear().label,
-                Math.round(Math.abs(box.getSpeed() * box.ratio())))
-                : Component.translatable("hologram.dashdrive.unlinked");
-        Font font = context.getFont();
-        pose.pushPose();
-        pose.translate(0.5, 1.35, 0.5);
-        pose.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
-        pose.scale(0.018f, -0.018f, 0.018f);
-        font.drawInBatch(text, -font.width(text) / 2f, 0, 0xFFFFC845, false, pose.last().pose(), buffers,
-                Font.DisplayMode.NORMAL, 0x90000000, LightTexture.FULL_BRIGHT);
-        pose.popPose();
     }
 }

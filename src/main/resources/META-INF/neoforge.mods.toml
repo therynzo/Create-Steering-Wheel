@@ -4,9 +4,14 @@ license="MIT"
 
 [[mods]]
 modId="dashdrive"
-version="1.7.0"
-displayName="Create: Dashboard Drive"
-description='''Steering wheel, pedals, throttle and buttons on joinable dashboards. Drive with WASD over Create redstone links.'''
+version="1.0"
+displayName="Create: Steering Wheel"
+logoFile="logo.png"
+logoBlur=false
+authors="CocoStudio"
+credits="Official Made By CocoStudio"
+description='''An add-on for Create: steering wheel, pedals, throttle, buttons, gear shifter and Gear Box for building cars.
+Official Made By CocoStudio. Not affiliated with the Create team.'''
 
 [[dependencies.dashdrive]]
 modId="neoforge"

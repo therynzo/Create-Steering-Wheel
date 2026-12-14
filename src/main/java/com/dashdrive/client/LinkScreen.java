@@ -70,6 +70,8 @@ public class LinkScreen extends AbstractContainerScreen<LinkMenu> {
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         graphics.drawString(font, title, (imageWidth - font.width(title)) / 2, 5, 0xFF4A2E12, false);
+        Component mark = Component.translatable("screen.dashdrive.watermark");
+        graphics.drawString(font, mark, (imageWidth - font.width(mark)) / 2, imageHeight + 4, 0xFFD6AA58, true);
         int y = LinkMenu.HEADER + 6;
         for (int id : menu.channels()) {
             graphics.drawCenteredString(font, Component.translatable(

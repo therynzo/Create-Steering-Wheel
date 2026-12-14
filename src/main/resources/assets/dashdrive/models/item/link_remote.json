@@ -1,3 +1,6 @@
 {
- "parent": "dashdrive:block/link_remote_item"
+ "parent": "minecraft:item/handheld",
+ "textures": {
+  "layer0": "dashdrive:item/link_remote"
+ }
 }

@@ -3,9 +3,9 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.78'
 }
 
-version = '1.7.0'
+version = '1.0'
 group = 'com.dashdrive'
-base { archivesName = 'dashdrive-neoforge-1.21.1' }
+base { archivesName = 'create-steering-wheel-neoforge-1.21.1' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 neoForge {

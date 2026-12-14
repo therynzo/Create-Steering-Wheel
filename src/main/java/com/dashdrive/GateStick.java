@@ -31,7 +31,7 @@ public final class GateStick {
         for (int i = 0; i < 200; i++) {
             float oldColumn = column, oldRow = row;
             if (row == 0) {
-                boolean pulling = Math.abs(ty) > PULL && !(slot == 1.5f && ty > 0);
+                boolean pulling = Math.abs(ty) > PULL;
                 if (pulling && column == slot)
                     row = approach(row, ty);
                 else

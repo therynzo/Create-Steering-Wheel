@@ -1,3 +1,6 @@
 {
- "parent": "dashdrive:block/button_item"
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "dashdrive:item/button"
+ }
 }

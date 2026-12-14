@@ -1,10 +1,10 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "chrome": "dashdrive:block/chrome",
   "brass": "dashdrive:block/brass",
-  "yellow_off": "dashdrive:block/yellow_off",
+  "chrome": "dashdrive:block/chrome",
   "gunmetal": "dashdrive:block/gunmetal",
+  "yellow_off": "dashdrive:block/yellow_off",
   "particle": "create:block/brass_casing"
  },
  "elements": [

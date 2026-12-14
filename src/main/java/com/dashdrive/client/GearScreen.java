@@ -14,7 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
-/** The H-pattern gate: grab the knob with the mouse, click a gear, type it, or use the arrow keys or WASD. */
+/** The H-pattern gate: hold the knob and slide it, type a gear, or use the arrow keys or WASD. */
 public class GearScreen extends Screen {
     private static final ResourceLocation TEXTURE =
             ResourceLocation.fromNamespaceAndPath(DashDrive.ID, "textures/gui/gears.png");
@@ -87,6 +87,8 @@ public class GearScreen extends Screen {
                 current.label, current.power), left + CENTRE_X, top + 132, 0xFFFF6A5A);
         graphics.drawCenteredString(font, Component.translatable("screen.dashdrive.gear_hint"),
                 left + CENTRE_X, top + HEIGHT + 5, 0xFFD8D8D8);
+        graphics.drawCenteredString(font, Component.translatable("screen.dashdrive.watermark"),
+                left + CENTRE_X, top + HEIGHT + 17, 0xFFD6AA58);
     }
 
     @Override
@@ -118,30 +120,18 @@ public class GearScreen extends Screen {
         stick = null;
     }
 
+    /** Gears only change by holding the knob and sliding it; clicking a number does nothing. */
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         GearboxBlockEntity box = box();
-        if (box == null || button != 0)
+        if (box == null || button != 0 || !over(box.getGear(), mouseX, mouseY))
             return super.mouseClicked(mouseX, mouseY, button);
-        // Second click of "click, move, click".
-        if (stick != null) {
-            drop();
-            return true;
-        }
-        if (over(box.getGear(), mouseX, mouseY)) {
-            stick = new GateStick(box.getGear());
-            sent = box.getGear();
-            grabX = mouseX;
-            grabY = mouseY;
-            moved = false;
-            return true;
-        }
-        for (Gear gear : Gear.values())
-            if (over(gear, mouseX, mouseY)) {
-                shift(gear);
-                return true;
-            }
-        return super.mouseClicked(mouseX, mouseY, button);
+        stick = new GateStick(box.getGear());
+        sent = box.getGear();
+        grabX = mouseX;
+        grabY = mouseY;
+        moved = false;
+        return true;
     }
 
     @Override
@@ -153,18 +143,10 @@ public class GearScreen extends Screen {
     }
 
     @Override
-    public void mouseMoved(double mouseX, double mouseY) {
-        if (stick != null)
-            drag(mouseX, mouseY);
-    }
-
-    @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
         if (stick == null || button != 0)
             return super.mouseReleased(mouseX, mouseY, button);
-        // A plain click keeps hold of the knob; letting go after dragging drops it.
-        if (moved)
-            drop();
+        drop();
         return true;
     }
 
@@ -198,21 +180,13 @@ public class GearScreen extends Screen {
         return super.keyPressed(key, scanCode, modifiers);
     }
 
-    /** One step through the gate. Sideways moves pass through neutral to the next column's gear. */
+    /** The neighbouring gate position in that direction, or null if there is none. */
     private static Gear move(Gear from, int dx, int dy) {
-        if (dy != 0) {
-            if (from == Gear.NEUTRAL)
-                return dy > 0 ? Gear.THIRD : Gear.FOURTH;
-            return from.row == dy ? null : Gear.NEUTRAL;
-        }
-        if (from == Gear.NEUTRAL)
-            return null;
-        float column = from.column + dx;
+        float column = from.column + dx, row = dy != 0 ? dy : from.row;
         for (Gear gear : Gear.values())
-            if (gear != Gear.NEUTRAL && gear.column == column && gear.row == from.row)
+            if (gear != from && gear.column == column && gear.row == row)
                 return gear;
-        // Reverse has no partner in the forward row.
-        return column > 0.5f ? Gear.REVERSE : null;
+        return null;
     }
 
     @Override
