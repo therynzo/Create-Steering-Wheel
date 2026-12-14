@@ -34,6 +34,10 @@ If the build fails, send the error text back and it can be fixed.
 
 One board holds a wheel, OR a throttle, OR buttons on top.
 
+## Placing
+Hold a part and look at a dashboard: a blue box shows where it will go (red = that spot is taken).
+Holding a Dashboard, Throttle Box or Gear Box shows a blue box where the block will be placed.
+
 ## Controls
 | Action | How |
 |---|---|
@@ -55,7 +59,8 @@ All items are in the "Create Steering Wheel" creative tab. It works on its own, 
 | Action | How |
 |---|---|
 | Change gear with the mouse | right-click the box, then hold the knob and slide it along the gate (N is above R) |
-| Change gear with keys | press 1-6 / R / N, or use arrows or WASD |
+| Change gear with keys | W / Up = one gear up, S / Down = one gear down, or press 1-6 / R / N |
+| Repair broken gears | right-click the Throttle Box or Gear Box with Andesite Alloy (uses 1) |
 | Set links | Shift + right-click with an empty main hand |
 
 | Gear | N | 1 | 2 | 3 | 4 | 5 | 6 | R |
@@ -64,6 +69,10 @@ All items are in the "Create Steering Wheel" creative tab. It works on its own, 
 
 Link rows: **Speed** (the signal in the table above) and **Reverse** (15 while in R; put it on a Gearshift).
 Gear changes play their own sounds.
+
+**Shift one gear at a time.** Skipping a gear (for example 1 to 6, 6 to 1, or 3 to R) breaks the gears:
+no power until repaired with Andesite Alloy. Start from 1 or R. After 5 seconds in neutral the box counts
+as stopped, so you can start from 1 again. Numbers shown in red on the gear screen would break it.
 Halfway into a gear is enough; let go anywhere else and it returns to neutral. On a phone, long-press
 the knob, then slide.
 While the gear screen is open the dashboard reads no keys, so the Brake row turns on for that moment.

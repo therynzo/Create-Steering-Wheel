@@ -1,12 +1,12 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "mat": "dashdrive:block/mat",
-  "gunmetal": "dashdrive:block/gunmetal",
   "rubber": "dashdrive:block/rubber",
-  "drilled": "dashdrive:block/drilled",
   "steel": "dashdrive:block/steel",
-  "brass": "dashdrive:block/brass",
+  "drilled": "dashdrive:block/drilled",
+  "mat": "dashdrive:block/mat",
+  "gunmetal": "create:block/industrial_iron_block",
+  "brass": "create:block/brass_block",
   "particle": "create:block/brass_casing"
  },
  "elements": [

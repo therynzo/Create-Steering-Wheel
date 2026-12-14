@@ -102,7 +102,7 @@ public final class Network {
             if (context.player() instanceof ServerPlayer player && player.level().isLoaded(payload.pos())
                     && player.level().getBlockEntity(payload.pos()) instanceof GearboxBlockEntity box
                     && box.isInReach(player))
-                box.setGear(payload.gear());
+                box.setGear(payload.gear(), player);
         });
     }
 }

@@ -4,6 +4,7 @@ import com.dashdrive.DashDrive;
 import com.dashdrive.GateStick;
 import com.dashdrive.Gear;
 import com.dashdrive.GearboxBlockEntity;
+import com.dashdrive.ShiftRule;
 import com.dashdrive.net.Network;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -14,7 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
-/** The H-pattern gate: hold the knob and slide it, type a gear, or use the arrow keys or WASD. */
+/** The H-pattern gate: hold the knob and slide it, type a gear, or step up and down with W and S or the arrows. Gears must be taken one at a time. */
 public class GearScreen extends Screen {
     private static final ResourceLocation TEXTURE =
             ResourceLocation.fromNamespaceAndPath(DashDrive.ID, "textures/gui/gears.png");
@@ -80,11 +81,16 @@ public class GearScreen extends Screen {
         int y = stick == null ? knobY(current) : top + CENTRE_Y - Math.round(stick.row() * ROW);
         // The knob sits at (0, 150) in the texture.
         graphics.blit(TEXTURE, x - 12, y - 12, 0, HEIGHT, 24, 24);
+        // Red numbers would break the box if chosen now.
         for (Gear gear : Gear.values())
             graphics.drawCenteredString(font, gear.label, knobX(gear), knobY(gear) - 4,
-                    gear == current ? 0xFFFFE27A : 0xFFD8D8D8);
-        graphics.drawCenteredString(font, Component.translatable("screen.dashdrive.gear_status",
-                current.label, current.power), left + CENTRE_X, top + 132, 0xFFFF6A5A);
+                    box.isBroken() ? 0xFF808080
+                            : gear == current ? 0xFFFFE27A
+                            : ShiftRule.allowed(box.lastDrive(), gear) ? 0xFFFFFFFF : 0xFFE0463A);
+        graphics.drawCenteredString(font, box.isBroken()
+                ? Component.translatable("screen.dashdrive.gear_broken")
+                : Component.translatable("screen.dashdrive.gear_status", current.label, current.power),
+                left + CENTRE_X, top + 132, 0xFFFF6A5A);
         graphics.drawCenteredString(font, Component.translatable("screen.dashdrive.gear_hint"),
                 left + CENTRE_X, top + HEIGHT + 5, 0xFFD8D8D8);
         graphics.drawCenteredString(font, Component.translatable("screen.dashdrive.watermark"),
@@ -106,9 +112,10 @@ public class GearScreen extends Screen {
             return;
         moved = true;
         stick.follow((float) ((mouseX - left - CENTRE_X) / COLUMN), (float) ((top + CENTRE_Y - mouseY) / ROW));
-        // Shift as the stick travels, so each gate is heard and felt on the way.
-        if (stick.gear() != sent) {
-            sent = stick.gear();
+        // Leaving a gear is sent at once. A new gear only counts when the knob is let go in it,
+        // so brushing past a slot on the way can't strip the teeth.
+        if (stick.gear() == Gear.NEUTRAL && sent != Gear.NEUTRAL) {
+            sent = Gear.NEUTRAL;
             shift(sent);
         }
     }
@@ -124,7 +131,7 @@ public class GearScreen extends Screen {
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         GearboxBlockEntity box = box();
-        if (box == null || button != 0 || !over(box.getGear(), mouseX, mouseY))
+        if (box == null || button != 0 || box.isBroken() || !over(box.getGear(), mouseX, mouseY))
             return super.mouseClicked(mouseX, mouseY, button);
         stick = new GateStick(box.getGear());
         sent = box.getGear();
@@ -166,27 +173,17 @@ public class GearScreen extends Screen {
                 shift(Gear.NEUTRAL);
                 return true;
             }
-            int dx = key == GLFW.GLFW_KEY_LEFT || key == GLFW.GLFW_KEY_A ? -1
-                    : key == GLFW.GLFW_KEY_RIGHT || key == GLFW.GLFW_KEY_D ? 1 : 0;
-            int dy = key == GLFW.GLFW_KEY_UP || key == GLFW.GLFW_KEY_W ? 1
-                    : key == GLFW.GLFW_KEY_DOWN || key == GLFW.GLFW_KEY_S ? -1 : 0;
-            if (dx != 0 || dy != 0) {
-                Gear next = move(box.getGear(), dx, dy);
-                if (next != null)
-                    shift(next);
+            // Up and down step through R, N, 1 ... 6, so they never skip a gear.
+            if (key == GLFW.GLFW_KEY_UP || key == GLFW.GLFW_KEY_W) {
+                shift(ShiftRule.up(box.getGear(), box.lastDrive()));
+                return true;
+            }
+            if (key == GLFW.GLFW_KEY_DOWN || key == GLFW.GLFW_KEY_S) {
+                shift(ShiftRule.down(box.getGear(), box.lastDrive()));
                 return true;
             }
         }
         return super.keyPressed(key, scanCode, modifiers);
-    }
-
-    /** The neighbouring gate position in that direction, or null if there is none. */
-    private static Gear move(Gear from, int dx, int dy) {
-        float column = from.column + dx, row = dy != 0 ? dy : from.row;
-        for (Gear gear : Gear.values())
-            if (gear != from && gear.column == column && gear.row == row)
-                return gear;
-        return null;
     }
 
     @Override

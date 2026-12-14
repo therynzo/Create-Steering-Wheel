@@ -1,11 +1,11 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "axistop": "create:block/axis_top",
   "axis": "create:block/axis",
+  "andesite": "create:block/andesite_casing",
   "iron": "create:block/industrial_iron_block",
   "brassblock": "create:block/brass_block",
-  "andesite": "create:block/andesite_casing",
+  "axistop": "create:block/axis_top",
   "particle": "create:block/brass_casing"
  },
  "elements": [

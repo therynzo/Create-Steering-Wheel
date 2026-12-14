@@ -6,6 +6,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
@@ -18,6 +20,8 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity {
     private BlockPos shifter;
     private Gear gear = Gear.NEUTRAL;
     private boolean reattach;
+    /** Mirrors the Throttle Box, for the goggle readout. */
+    private boolean broken;
 
     public TransmissionBlockEntity(BlockPos pos, BlockState state) {
         super(DashDrive.TRANSMISSION_BE.get(), pos, state);
@@ -35,6 +39,14 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity {
 
     public Gear getGear() {
         return gear;
+    }
+
+    /** The linked Throttle Box, or null if there is none loaded. */
+    public GearboxBlockEntity shifterBox() {
+        if (shifter == null || level == null)
+            return null;
+        BlockPos at = worldPosition.offset(shifter);
+        return level.isLoaded(at) && level.getBlockEntity(at) instanceof GearboxBlockEntity box ? box : null;
     }
 
     /** Output speed divided by input speed for a gear. */
@@ -70,8 +82,9 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity {
         tooltip.add(Component.literal("    ").append(Component.translatable("block.dashdrive.gear_box")));
         tooltip.add(Component.literal("    ").append(shifter == null
                 ? Component.translatable("hologram.dashdrive.unlinked")
+                : broken ? Component.translatable("message.dashdrive.broken")
                 : Component.translatable("hologram.dashdrive.gear_box", gear.label,
-                Math.round(Math.abs(getSpeed() * ratio())))).withStyle(ChatFormatting.GOLD));
+                Math.round(Math.abs(getSpeed() * ratio())))).withStyle(broken ? ChatFormatting.RED : ChatFormatting.GOLD));
         return true;
     }
 
@@ -94,7 +107,17 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity {
         BlockPos at = worldPosition.offset(shifter);
         if (!level.isLoaded(at))
             return;
-        Gear next = level.getBlockEntity(at) instanceof GearboxBlockEntity box ? box.getGear() : Gear.NEUTRAL;
+        GearboxBlockEntity box = shifterBox();
+        boolean nowBroken = box != null && box.isBroken();
+        if (nowBroken != broken) {
+            broken = nowBroken;
+            setChanged();
+            sendData();
+        }
+        if (broken && level.getGameTime() % 10 == 0 && level instanceof ServerLevel server)
+            server.sendParticles(ParticleTypes.LARGE_SMOKE, worldPosition.getX() + 0.5, worldPosition.getY() + 1.05,
+                    worldPosition.getZ() + 0.5, 2, 0.2, 0.05, 0.2, 0.01);
+        Gear next = box != null ? box.getGear() : Gear.NEUTRAL;
         if (next == gear)
             return;
         // Take the shaft apart, change the ratio, and join it again on the next tick.
@@ -113,6 +136,7 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity {
     protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(tag, registries, clientPacket);
         tag.putInt("Gear", gear.ordinal());
+        tag.putBoolean("Broken", broken);
         if (shifter != null)
             tag.putIntArray("Shifter", new int[]{shifter.getX(), shifter.getY(), shifter.getZ()});
     }
@@ -121,6 +145,7 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity {
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(tag, registries, clientPacket);
         gear = Gear.byId(tag.getInt("Gear"));
+        broken = tag.getBoolean("Broken");
         int[] at = tag.getIntArray("Shifter");
         shifter = at.length == 3 ? new BlockPos(at[0], at[1], at[2]) : null;
     }

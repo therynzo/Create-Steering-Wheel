@@ -6,7 +6,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -62,6 +65,20 @@ public class TransmissionBlock extends RotatedPillarKineticBlock implements IBE<
             box.bind(shifter.subtract(pos));
         else if (placer instanceof Player player)
             player.displayClientMessage(Component.translatable("message.dashdrive.too_far"), true);
+    }
+
+    /** Andesite Alloy on the Gear Box mends the linked Throttle Box's broken gears. */
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+                                              Player player, InteractionHand hand, BlockHitResult hit) {
+        if (GearboxBlockEntity.isRepairItem(stack)
+                && level.getBlockEntity(pos) instanceof TransmissionBlockEntity box
+                && box.shifterBox() != null && box.shifterBox().isBroken()) {
+            if (!level.isClientSide)
+                box.shifterBox().repair(player, stack);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        return super.useItemOn(stack, state, level, pos, player, hand, hit);
     }
 
     @Override

@@ -26,7 +26,7 @@ public final class CreativeBanner {
             return;
         GuiGraphics graphics = event.getGuiGraphics();
         // Coordinates are relative to the screen; the first slot row starts at (8, 17).
-        graphics.blit(TEXTURE, 8, 17, 0, 0, 162, 18, 256, 32);
+        graphics.blit(TEXTURE, 8, 17, 162, 18, 0, 0, 648, 72, 648, 72);
         graphics.drawString(Minecraft.getInstance().font, Component.translatable("banner.dashdrive"),
                 14, 22, 0xFFFFE9B0, true);
     }

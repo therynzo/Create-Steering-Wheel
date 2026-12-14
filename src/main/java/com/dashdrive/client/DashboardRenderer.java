@@ -77,6 +77,7 @@ public class DashboardRenderer implements BlockEntityRenderer<DashboardBlockEnti
                     on ? LightTexture.FULL_BRIGHT : light, overlay);
             pose.popPose();
         }
+        PlaceHighlight.part(dashboard.getBlockPos(), state, pose, buffers);
         pose.popPose();
 
         Minecraft mc = Minecraft.getInstance();

@@ -1,6 +1,3 @@
 {
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "dashdrive:item/stop_button"
- }
+ "parent": "dashdrive:block/stop_button_item"
 }
