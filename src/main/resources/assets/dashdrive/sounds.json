@@ -1,0 +1,21 @@
+{
+ "gear_shift": {
+  "subtitle": "subtitles.dashdrive.gear_shift",
+  "sounds": [
+   "dashdrive:gear_shift_1",
+   "dashdrive:gear_shift_2"
+  ]
+ },
+ "gear_reverse": {
+  "subtitle": "subtitles.dashdrive.gear_reverse",
+  "sounds": [
+   "dashdrive:gear_reverse"
+  ]
+ },
+ "gear_neutral": {
+  "subtitle": "subtitles.dashdrive.gear_neutral",
+  "sounds": [
+   "dashdrive:gear_neutral"
+  ]
+ }
+}

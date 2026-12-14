@@ -1,0 +1,59 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "axis": "z"
+   },
+   "apply": {
+    "model": "dashdrive:block/gear_box"
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "linked": "true"
+   },
+   "apply": {
+    "model": "dashdrive:block/gear_box_glow"
+   }
+  },
+  {
+   "when": {
+    "axis": "x"
+   },
+   "apply": {
+    "model": "dashdrive:block/gear_box",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "linked": "true"
+   },
+   "apply": {
+    "model": "dashdrive:block/gear_box_glow",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "y"
+   },
+   "apply": {
+    "model": "dashdrive:block/gear_box",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "y",
+    "linked": "true"
+   },
+   "apply": {
+    "model": "dashdrive:block/gear_box_glow",
+    "x": 90
+   }
+  }
+ ]
+}
